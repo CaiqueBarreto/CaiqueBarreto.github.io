@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Caique Barreto — Portfólio</title>
+<meta name="description" content="Portfólio de Caique Barreto — Engenharia da Computação, cibersegurança e redes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,300;1,500&family=Kalam&family=Outfit:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+<style>
+/*
+VOICE: confiante e brincalhão, um estudante de tecnologia se apresentando.
+IDEA: um "boneco" 3D que olha para você, numa noite azul-marinho de terminal.
+PICTURE: avatar 3D no centro do hero, seguindo o cursor.
+COLOUR and TYPE: marinho profundo + verde-terminal como destaque; Archivo pesado, Kalam manuscrita, Space Mono.
+LAYOUT: hero em 3 colunas (saudação · avatar · cargo), seções verticais, projetos em carrossel lateral.
+*/
+:root{color-scheme:dark;--bg:#081028;--bg2:#0e1c46;--ink:#eef3ff;--mute:#9aa8cc;--line:rgba(160,185,255,.18);--acc:#4fe3c1;--script:#6fa8ff;--card:rgba(255,255,255,.03)}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2fb;--bg2:#dbe4fa;--ink:#0b1533;--mute:#4b5878;--line:rgba(20,40,100,.16);--acc:#0c9b7d;--script:#2a62d8;--card:rgba(10,30,90,.03)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1200px 700px at 50% 20%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
+a{color:inherit}
+.topbar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:16px max(3vw,16px);backdrop-filter:blur(8px);background:linear-gradient(var(--bg),transparent)}
+.logo{font:800 26px Archivo,sans-serif;letter-spacing:-.5px;text-decoration:none}
+.logo b{color:var(--acc)}
+.mail{font:13px "Space Mono",monospace;color:var(--mute);text-decoration:none;margin-right:auto}
+.nav{display:flex;gap:30px}
+.nav a{font:700 13px "Space Mono",monospace;text-transform:uppercase;letter-spacing:1px;text-decoration:none;opacity:.85}
+.nav a:hover{color:var(--acc);opacity:1}
+.pill{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.pill button,.round{font:700 12px "Space Mono",monospace;color:var(--mute);background:none;border:0;border-radius:99px;padding:8px 13px;cursor:pointer}
+.pill button.on{background:var(--ink);color:var(--bg)}
+.round{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);padding:0}
+:root[data-theme=dark] .sun,:root[data-theme=light] .moon{display:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.side{position:fixed;left:max(2vw,14px);bottom:28px;z-index:15;display:flex;flex-direction:column;gap:18px}
+.side a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;opacity:.8}
+.side a:hover{opacity:1;color:var(--acc)}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;padding:0 max(5vw,24px);overflow:hidden}
+#avatar{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-l,.hero-r{position:relative;z-index:1;pointer-events:none}
+.hero-l{grid-column:1;text-align:center}
+.hero-r{grid-column:3}
+.greet{font:clamp(24px,2.6vw,40px) Kalam,cursive;color:var(--script);margin:0;transform:rotate(-4deg)}
+.name{font:800 clamp(44px,5.4vw,84px)/1 Archivo,sans-serif;margin:.1em 0 0;letter-spacing:-1px}
+.stack{font:clamp(18px,1.8vw,28px) Kalam,cursive;color:var(--script);margin:0 0 6px}
+.role{font:800 clamp(40px,5.2vw,86px)/.92 Archivo,sans-serif;margin:0;letter-spacing:-1px}
+.role span{display:block}
+.role span+span{color:var(--acc)}
+.hint{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid var(--line);border-radius:14px;translate:-50%;z-index:1}
+.hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--ink);translate:-50%;animation:sc 1.8s infinite}
+@keyframes sc{60%{transform:translateY(12px);opacity:0}}
+
+/* SEÇÕES */
+section{padding:clamp(80px,10vw,150px) max(6vw,20px)}
+.wrap{max-width:1240px;margin:0 auto}
+.script{font:clamp(22px,2.2vw,32px) Kalam,cursive;color:var(--script);margin:0 0 18px;transform:rotate(-3deg);display:inline-block}
+.about{min-height:150vh}
+.about .wrap{position:sticky;top:max(110px,16vh)}
+.about-text{font:500 clamp(24px,2.7vw,42px)/1.2 Archivo,sans-serif;margin:0;max-width:30ch;letter-spacing:-.5px}
+.about-text span{opacity:.15;transition:opacity .25s}
+.about-text span.on{opacity:1}
+.about-more{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:52ch;margin:28px 0 0}
+.desk-stage{position:relative;height:clamp(300px,40vw,500px);margin:-20px 0 40px}
+.desk-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.know{margin-top:44px;border-top:1px dashed var(--line);padding-top:26px}
+.know h4{font:700 12px "Space Mono",monospace;color:var(--mute);text-transform:uppercase;margin:0 0 12px}
+.know .tags li{font-size:14px;padding:7px 15px}
+.about-text em{font-style:italic;font-weight:300;color:var(--acc)}
+.mix{font:800 clamp(52px,8vw,130px)/.9 Archivo,sans-serif;margin:0 0 50px;letter-spacing:-2px;text-transform:uppercase}
+.mix i{font-weight:300}
+.mix .a{color:var(--acc)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;align-items:start}
+.svc{position:relative;border:1px dashed var(--line);padding:26px 26px 22px;background:var(--card)}
+.svc::before,.svc::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--acc)}
+.svc::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.svc::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.svc button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%}
+.svc h3{font:800 20px/1.15 Archivo,sans-serif;margin:0;letter-spacing:.3px}
+.chev{width:12px;height:12px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;transition:rotate .3s;flex:none}
+.svc.open .chev{rotate:225deg}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-body>div{overflow:hidden}
+.svc h4{font:700 12px "Space Mono",monospace;color:var(--mute);text-transform:uppercase;margin:20px 0 6px}
+.svc p{margin:0;color:var(--mute)}
+.tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:13px "Space Mono",monospace;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+
+.center{text-align:center;font:800 clamp(40px,6vw,92px)/.95 Archivo,sans-serif;margin:0 0 70px;letter-spacing:-1.5px}
+.center em{font-family:Kalam,cursive;font-weight:400;color:var(--script)}
+.timeline{position:relative;max-width:1100px;margin:0 auto}
+.tl-line{position:absolute;left:calc(38% + 20px);top:0;bottom:0;width:2px;background:var(--line)}
+.tl-line i{position:absolute;left:50%;top:var(--p,0%);width:14px;height:14px;border-radius:50%;background:var(--acc);translate:-50% -50%;box-shadow:0 0 18px var(--acc)}
+.job{display:grid;grid-template-columns:38% 40px 112px 1fr;gap:0 0;padding:0 0 60px}
+.job h3{font:800 clamp(20px,2vw,28px)/1.15 Archivo,sans-serif;margin:0;text-align:right}
+.org{text-align:right;margin:6px 0 0;color:var(--acc);font-weight:600}
+.years{grid-column:3;font:800 18px/1.2 Archivo,sans-serif;margin:0 0 0 22px}
+.job .desc{grid-column:4;margin:0 0 0 18px;color:var(--mute)}
+.edu-t{position:relative;z-index:1;width:fit-content;padding:4px 18px;background:var(--bg);border-radius:99px;font:clamp(26px,2.6vw,38px) Kalam,cursive;color:var(--script);margin:30px auto 50px}
+.todo{display:block;text-align:center;font:13px "Space Mono",monospace;color:var(--mute);margin-top:10px}
+
+.proj-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.proj-head h2{font:800 clamp(44px,6vw,92px)/.95 Archivo,sans-serif;margin:0;letter-spacing:-1.5px}
+.proj-head h2 em{font-weight:300;color:var(--acc)}
+.ctrl{display:flex;gap:10px}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
+.pcard{flex:0 0 min(86vw,430px);scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.thumb{aspect-ratio:16/10;border-radius:12px;margin-bottom:18px;display:grid;place-items:center;font:700 14px "Space Mono",monospace;color:#d8fff5;background:linear-gradient(135deg,#0f2f52,#0d6b63);position:relative;overflow:hidden}
+.thumb svg{width:60%;opacity:.9}
+.pnum{font:13px "Space Mono",monospace;color:var(--mute);margin:0}
+.pcard h3{font:800 24px/1.15 Archivo,sans-serif;margin:4px 0}
+.pcard h3 a{text-decoration:none}.pcard h3 a:hover{color:var(--acc)}
+.thumb .arrow{position:absolute;top:12px;right:14px;font-size:18px}
+.thumb svg{transition:transform .4s}.thumb:hover svg{transform:scale(1.08)}
+.all-gh{display:inline-block;margin-top:18px;font:700 13px "Space Mono",monospace;color:var(--acc);text-decoration:none}
+.pcat{color:var(--acc);margin:0 0 10px;font-weight:600}
+.pcard p.d{color:var(--mute);margin:0 0 14px}
+
+.contact{text-align:center;padding-bottom:60px}
+.contact h2{font:800 clamp(48px,8vw,130px)/.9 Archivo,sans-serif;margin:0 0 20px;letter-spacing:-2px}
+.contact h2 em{font-family:Kalam,cursive;font-weight:400;color:var(--script);font-size:.6em;display:block}
+.big-mail{font:700 clamp(16px,2.2vw,28px) "Space Mono",monospace;color:var(--acc);text-decoration:none;word-break:break-all}
+.links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px 0 70px}
+.links a{border:1px solid var(--line);border-radius:99px;padding:12px 22px;text-decoration:none;font:700 13px "Space Mono",monospace;text-transform:uppercase}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+footer{font:13px "Space Mono",monospace;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){.nav,.mail{display:none}.logo{margin-right:auto}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding-top:90px;padding-bottom:70px;text-align:center}
+  .hero-l,.hero-r{grid-column:1}.hero-r{grid-row:3;text-shadow:0 2px 18px rgba(4,10,30,.75)}
+  .hero-r .role span+span{color:#fff}
+  .side{display:none}
+  .tl-line{left:6px}
+  .job{grid-template-columns:1fr;padding-left:30px}
+  .job h3,.org{text-align:left}.years,.job .desc{grid-column:1;margin:8px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.about-text span{opacity:1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#inicio">CAIQUE<b>.</b></a>
+  <a class="mail" data-email href="#contato"></a>
+  <nav class="nav">
+    <a href="#sobre" data-i="nav.about"></a><a href="#servicos" data-i="nav.what"></a>
+    <a href="#carreira" data-i="nav.career"></a><a href="#projetos" data-i="nav.projects"></a><a href="#contato" data-i="nav.contact"></a>
+  </nav>
+  <div class="pill" role="group" aria-label="Idioma">
+    <button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
+  </div>
+  <button class="round" id="theme" aria-label="Alternar tema">
+    <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<nav class="side" aria-label="Redes">
+  <a href="https://github.com/CaiqueBarreto" target="_blank" rel="noopener" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a data-linkedin href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+  <a data-instagram href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+</nav>
+
+<main>
+<section class="hero" id="inicio">
+  <canvas id="avatar" aria-label="Avatar 3D que acompanha o cursor"></canvas>
+  <div class="hero-l"><p class="greet" data-i="hero.greet"></p><h1 class="name">Caique</h1></div>
+  <div class="hero-r"><p class="stack" data-i="hero.stack"></p><h2 class="role"><span data-i="hero.r1"></span><span data-i="hero.r2"></span></h2></div>
+  <span class="hint" aria-hidden="true"></span>
+</section>
+
+<section class="about" id="sobre"><div class="wrap">
+  <p class="script" data-i="about.tag"></p>
+  <p class="about-text" id="aboutText"></p>
+  <p class="about-more" data-i="about.more"></p>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <h2 class="mix reveal"><span data-i="svc.t1"></span> <i data-i="svc.t2"></i><br><span data-i="svc.t3"></span> <span class="a" data-i="svc.t4"></span></h2>
+  <div class="desk-stage"><canvas id="desk" aria-label="Avatar 3D trabalhando no notebook"></canvas></div>
+  <div class="svc-grid" id="svcGrid"></div>
+  <div class="know reveal"><h4 data-i="label.know"></h4><ul class="tags" id="know"></ul></div>
+</div></section>
+
+<section id="carreira"><div class="wrap">
+  <h2 class="center reveal"><span data-i="car.t1"></span> <em>&amp;</em><br><span data-i="car.t2"></span></h2>
+  <div class="timeline" id="tl"><span class="tl-line"><i></i></span><div id="jobs"></div>
+    <p class="edu-t" data-i="edu.title"></p><div id="edu"></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <header class="proj-head">
+    <h2><span data-i="proj.my"></span> <em data-i="proj.t"></em></h2>
+    <div class="ctrl"><button class="round" id="prev" aria-label="Anterior">←</button><button class="round" id="next" aria-label="Próximo">→</button></div>
+  </header>
+  <div class="track" id="track" tabindex="0"></div>
+  <a class="all-gh" href="https://github.com/CaiqueBarreto?tab=repositories" target="_blank" rel="noopener" data-i="proj.all"></a>
+</div></section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <h2 class="reveal"><em data-i="ct.pre"></em><span data-i="ct.t"></span></h2>
+  <a class="big-mail" data-email href="#"></a>
+  <div class="links">
+    <a href="https://github.com/CaiqueBarreto" target="_blank" rel="noopener">GitHub ↗</a>
+    <a data-linkedin href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a data-instagram href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <footer>© <span id="yr"></span> Caique Barreto · <span data-i="ft"></span></footer>
+</div></section>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+{
+/* ====== EDITE AQUI: seus dados ====== */
+const EMAIL = 'caique.barreto29@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/caiqueebarretoo/';
+const INSTAGRAM = 'https://www.instagram.com/caiqueebarretoo/';
+const OUTFIT = 'hoodie'; // 'hoodie' ou 'blazer'
+const GLASSES = true;     // false para tirar os óculos
+const COLORS = { skin:0xd2a07c, hair:0x1c1511, eye:0x2a1810, blazer:0x22336a, shirt:0xb9d3f2, hoodie:0x2b4590, trim:0x1c2f66, string:0xeef3ff, frame:0x16161a };
+
+const I18N = {
+pt:{'nav.about':'Sobre','nav.what':'O que eu faço','nav.career':'Carreira','nav.projects':'Projetos','nav.contact':'Contato',
+'hero.greet':'Olá! Eu sou','hero.stack':'redes · linux · segurança · python','hero.r1':'CYBER','hero.r2':'SECURITY',
+'about.tag':'Sobre mim',
+'about.text':'Sou estudante de <em>Engenharia da Computação</em>, com foco em cibersegurança e redes, e atuo como <em>Analista de TI</em>. Meu dia a dia é manter sistemas, redes e usuários funcionando com segurança e resolver problemas a partir da causa raiz.',
+'about.more':'Estou sempre estudando para me aprofundar em segurança da informação e infraestrutura de redes, e busco oportunidades para crescer nessa área.',
+'svc.t1':'O','svc.t2':'que','svc.t3':'eu','svc.t4':'faço','label.desc':'Descrição','label.skills':'Skills & ferramentas','label.know':'Conhecimentos',
+'s1.t':'SUPORTE & INCIDENTES','s1.d':'Análise e resolução de incidentes de hardware, software, redes e sistemas operacionais, com suporte técnico presencial e remoto aos usuários — sempre buscando a causa raiz.',
+'s2.t':'SERVIDORES & INFRAESTRUTURA','s2.d':'Administração de servidores Linux e de máquinas virtuais, além da implantação, atualização e manutenção de sistemas corporativos.',
+'s3.t':'INTEGRAÇÃO & AUTOMAÇÃO','s3.d':'Integração de sistemas por meio de APIs e automação de processos, com padronização de procedimentos e documentação técnica.',
+'s4.t':'DESENVOLVIMENTO IoT & WEB','s4.d':'Desenvolvimento de projetos com IoT e sistemas web, usando Java, Python, C++ e tecnologias web.',
+'k.net':'Redes de computadores','k.virt':'Virtualização','k.db':'Bancos de dados','k.web':'Tecnologias web',
+'k.inc':'Resolução de incidentes','k.remote':'Suporte remoto','k.os':'Sistemas operacionais','k.corp':'Sistemas corporativos','k.proc':'Automação de processos','k.doc':'Documentação técnica','k.pop':'Padronização de procedimentos',
+'j1.r':'Analista de TI Júnior','j1.d':'Atendimento e registro de chamados via ticketing; diagnóstico de incidentes de hardware e software; administração de Active Directory; suporte a estações, impressoras e conectividade de rede (LAN/WAN, Wi-Fi); implantação de infraestrutura em novas lojas e eventos; suporte ao sistema DMS e ao banco PostgreSQL; treinamento de colaboradores e documentação de procedimentos.','j2.r':'Customer Support Analyst II','j2.d':'Suporte técnico a usuários e colaboradores em hardware, software, redes e sistemas operacionais, com registro, categorização e acompanhamento de chamados. Administração de redes LAN e Wi-Fi, VLANs, VPNs, permissões de acesso e políticas de segurança, além de monitoramento para prevenir incidentes.','j3.r':'Suporte Técnico N1','j3.d':'Atendimento técnico aos colaboradores; instalação, configuração e manutenção de computadores, PDVs, impressoras fiscais e servidores Windows; configuração de roteadores, switches, Mikrotiks e firewalls; administração de LAN e Wi-Fi, VLANs, VPNs e políticas de segurança.','e1.r':'Engenharia da Computação','e1.d':'10º semestre — foco em cibersegurança e redes de computadores.','e2.r':'Desenvolvimento de Software','e2.d':'Curso de desenvolvimento de software.','e3.r':'Front-end Web','e3.d':'Curso de desenvolvimento front-end para web.','k.en':'Inglês fluente',
+'car.t1':'Minha carreira','car.t2':'experiência','now':'Atual',
+'edu.title':'Formação acadêmica','proj.my':'Meus','proj.t':'Projetos','label.tech':'Tecnologias','p1.c':'Suporte · Automação Windows','p1.d':'Ferramenta em Batch com menu para manutenção do Windows: limpeza de temporários, SFC, DISM, chkdsk, otimização de disco, Windows Update e diagnósticos de rede (ping, tracert, netstat, renovação de IP e DNS).','p2.c':'API REST · Spring Boot','p2.d':'API em Spring Boot que simula o microcontrolador PIC16F628A, permitindo criar e controlar LEDs e botões por endpoints REST, com scripts de build e testes.','p3.c':'IoT · Arduino','p3.d':'Dois Arduinos conversando via serial: um lê a temperatura com sensor LM35 e mostra no LCD; acima de 30 °C, envia um comando para o outro acionar um servo motor.','p4.c':'Python · Sustentabilidade','p4.d':'Sistema para monitorar o consumo de energia de uma comunidade por equipamento, com interface em CustomTkinter, banco SQLite e exportação CSV — alinhado aos ODS 7, 11, 12 e 13.','p5.c':'Web · Front-end','p5.d':'Site institucional da Imobiliária Santos, com banner, destaque de imóveis e apresentação dos corretores.','p6.c':'Web · Front-end','p6.d':'Site do Pet Boutique, um pet shop, com apresentação dos serviços e layout responsivo em HTML e CSS.','p7.c':'C · Console','p7.d':'Sistema de biblioteca em C rodando no terminal, com menu para cadastro e gerenciamento de livros.','p8.c':'Java · POO','p8.d':'Exercício de orientação a objetos em Java com herança: empregados comissionados e com salário fixo + comissão.','proj.all':'Ver todos no GitHub ↗',
+'ct.pre':'Bora conversar?','ct.t':'CONTATO','ft':'feito com Three.js'},
+en:{'nav.about':'About','nav.what':'What I do','nav.career':'Career','nav.projects':'Projects','nav.contact':'Contact',
+'hero.greet':"Hi! I'm",'hero.stack':'networks · linux · security · python','hero.r1':'CYBER','hero.r2':'SECURITY',
+'about.tag':'About me',
+'about.text':"I'm a <em>Computer Engineering</em> student focused on cybersecurity and networks, working as an <em>IT Analyst</em>. My day-to-day is keeping systems, networks and users running securely and solving problems at their root cause.",
+'about.more':"I'm always studying to go deeper into information security and network infrastructure, and I'm looking for opportunities to grow in this field.",
+'svc.t1':'What','svc.t2':'I','svc.t3':'can','svc.t4':'do','label.desc':'Description','label.skills':'Skills & tools','label.know':'Knowledge',
+'s1.t':'SUPPORT & INCIDENTS','s1.d':'Analysis and resolution of hardware, software, network and operating system incidents, with on-site and remote user support — always going after the root cause.',
+'s2.t':'SERVERS & INFRASTRUCTURE','s2.d':'Administration of Linux servers and virtual machines, plus deployment, updates and maintenance of corporate systems.',
+'s3.t':'INTEGRATION & AUTOMATION','s3.d':'System integration through APIs and process automation, with standardized procedures and technical documentation.',
+'s4.t':'IoT & WEB DEVELOPMENT','s4.d':'Building IoT projects and web systems with Java, Python, C++ and web technologies.',
+'k.net':'Computer networks','k.virt':'Virtualization','k.db':'Databases','k.web':'Web technologies',
+'k.inc':'Incident resolution','k.remote':'Remote support','k.os':'Operating systems','k.corp':'Corporate systems','k.proc':'Process automation','k.doc':'Technical documentation','k.pop':'Standard procedures',
+'j1.r':'Junior IT Analyst','j1.d':'Logging and handling user tickets; diagnosing hardware and software incidents; Active Directory administration; workstation, printer and network connectivity support (LAN/WAN, Wi-Fi); infrastructure rollout for new stores and events; support for the DMS system and PostgreSQL database; onboarding new staff and documenting procedures.','j2.r':'Customer Support Analyst II','j2.d':'Technical support for users and staff across hardware, software, networks and operating systems, logging, categorizing and tracking tickets. Administration of LAN and Wi-Fi networks, VLANs, VPNs, access permissions and security policies, plus monitoring to prevent incidents.','j3.r':'Tier 1 Tech Support','j3.d':'Technical support for staff; installing, configuring and maintaining computers, POS terminals, fiscal printers and Windows servers; configuring routers, switches, Mikrotiks and firewalls; managing LAN and Wi-Fi, VLANs, VPNs and security policies.','e1.r':'Computer Engineering','e1.d':'10th semester — focus on cybersecurity and computer networks.','e2.r':'Software Development','e2.d':'Software development course.','e3.r':'Front-end Web','e3.d':'Front-end web development course.','k.en':'Fluent English',
+'car.t1':'My career','car.t2':'experience','now':'Present',
+'edu.title':'Education','proj.my':'My','proj.t':'Projects','label.tech':'Tech','p1.c':'Support · Windows automation','p1.d':'Menu-driven Batch tool for Windows maintenance: temp cleanup, SFC, DISM, chkdsk, disk optimization, Windows Update and network diagnostics (ping, tracert, netstat, IP renewal and DNS flush).','p2.c':'REST API · Spring Boot','p2.d':'Spring Boot API that simulates the PIC16F628A microcontroller, letting you create and control LEDs and buttons through REST endpoints, with build and test scripts.','p3.c':'IoT · Arduino','p3.d':'Two Arduinos talking over serial: one reads temperature with an LM35 sensor and shows it on an LCD; above 30 °C it tells the other to drive a servo motor.','p4.c':'Python · Sustainability','p4.d':'System to track a community’s energy use per appliance, with a CustomTkinter interface, SQLite database and CSV export — aligned with UN SDGs 7, 11, 12 and 13.','p5.c':'Web · Front end','p5.d':'Website for the Imobiliária Santos real estate agency, with banner, featured listings and agent showcase.','p6.c':'Web · Front end','p6.d':'Website for Pet Boutique, a pet shop, presenting its services with a responsive HTML and CSS layout.','p7.c':'C · Console','p7.d':'Library system in C running in the terminal, with a menu to register and manage books.','p8.c':'Java · OOP','p8.d':'Object-oriented Java exercise using inheritance: commissioned employees and salaried-plus-commission employees.','proj.all':'See all on GitHub ↗',
+'ct.pre':"Let's talk?",'ct.t':'CONTACT','ft':'made with Three.js'},
+es:{'nav.about':'Sobre mí','nav.what':'Qué hago','nav.career':'Carrera','nav.projects':'Proyectos','nav.contact':'Contacto',
+'hero.greet':'¡Hola! Soy','hero.stack':'redes · linux · seguridad · python','hero.r1':'CYBER','hero.r2':'SECURITY',
+'about.tag':'Sobre mí',
+'about.text':'Soy estudiante de <em>Ingeniería en Computación</em>, con enfoque en ciberseguridad y redes, y trabajo como <em>Analista de TI</em>. Mi día a día es mantener sistemas, redes y usuarios funcionando con seguridad y resolver problemas desde la causa raíz.',
+'about.more':'Siempre estoy estudiando para profundizar en seguridad de la información e infraestructura de redes, y busco oportunidades para crecer en esta área.',
+'svc.t1':'Lo','svc.t2':'que','svc.t3':'yo','svc.t4':'hago','label.desc':'Descripción','label.skills':'Skills y herramientas','label.know':'Conocimientos',
+'s1.t':'SOPORTE E INCIDENTES','s1.d':'Análisis y resolución de incidentes de hardware, software, redes y sistemas operativos, con soporte técnico presencial y remoto — siempre buscando la causa raíz.',
+'s2.t':'SERVIDORES E INFRAESTRUCTURA','s2.d':'Administración de servidores Linux y máquinas virtuales, además de implantación, actualización y mantenimiento de sistemas corporativos.',
+'s3.t':'INTEGRACIÓN Y AUTOMATIZACIÓN','s3.d':'Integración de sistemas mediante APIs y automatización de procesos, con estandarización de procedimientos y documentación técnica.',
+'s4.t':'DESARROLLO IoT Y WEB','s4.d':'Desarrollo de proyectos IoT y sistemas web con Java, Python, C++ y tecnologías web.',
+'k.net':'Redes de computadoras','k.virt':'Virtualización','k.db':'Bases de datos','k.web':'Tecnologías web',
+'k.inc':'Resolución de incidentes','k.remote':'Soporte remoto','k.os':'Sistemas operativos','k.corp':'Sistemas corporativos','k.proc':'Automatización de procesos','k.doc':'Documentación técnica','k.pop':'Estandarización de procedimientos',
+'j1.r':'Analista de TI Júnior','j1.d':'Atención y registro de tickets; diagnóstico de incidentes de hardware y software; administración de Active Directory; soporte a estaciones, impresoras y conectividad de red (LAN/WAN, Wi-Fi); implantación de infraestructura en nuevas tiendas y eventos; soporte al sistema DMS y a la base PostgreSQL; capacitación de colaboradores y documentación de procedimientos.','j2.r':'Customer Support Analyst II','j2.d':'Soporte técnico a usuarios y colaboradores en hardware, software, redes y sistemas operativos, con registro, categorización y seguimiento de tickets. Administración de redes LAN y Wi-Fi, VLANs, VPNs, permisos de acceso y políticas de seguridad, además de monitoreo para prevenir incidentes.','j3.r':'Soporte Técnico N1','j3.d':'Atención técnica a colaboradores; instalación, configuración y mantenimiento de computadoras, terminales PDV, impresoras fiscales y servidores Windows; configuración de routers, switches, Mikrotiks y firewalls; administración de LAN y Wi-Fi, VLANs, VPNs y políticas de seguridad.','e1.r':'Ingeniería en Computación','e1.d':'10.º semestre — enfoque en ciberseguridad y redes de computadoras.','e2.r':'Desarrollo de Software','e2.d':'Curso de desarrollo de software.','e3.r':'Front-end Web','e3.d':'Curso de desarrollo front-end web.','k.en':'Inglés fluido',
+'car.t1':'Mi carrera','car.t2':'experiencia','now':'Actual',
+'edu.title':'Formación académica','proj.my':'Mis','proj.t':'Proyectos','label.tech':'Tecnologías','p1.c':'Soporte · Automatización Windows','p1.d':'Herramienta en Batch con menú para mantenimiento de Windows: limpieza de temporales, SFC, DISM, chkdsk, optimización de disco, Windows Update y diagnósticos de red (ping, tracert, netstat, renovación de IP y DNS).','p2.c':'API REST · Spring Boot','p2.d':'API en Spring Boot que simula el microcontrolador PIC16F628A, permitiendo crear y controlar LEDs y botones mediante endpoints REST, con scripts de build y pruebas.','p3.c':'IoT · Arduino','p3.d':'Dos Arduinos comunicándose por serial: uno lee la temperatura con un sensor LM35 y la muestra en un LCD; por encima de 30 °C, envía un comando al otro para accionar un servomotor.','p4.c':'Python · Sostenibilidad','p4.d':'Sistema para monitorear el consumo de energía de una comunidad por equipo, con interfaz en CustomTkinter, base SQLite y exportación CSV — alineado con los ODS 7, 11, 12 y 13.','p5.c':'Web · Front-end','p5.d':'Sitio de la Imobiliária Santos, con banner, inmuebles destacados y presentación de los corredores.','p6.c':'Web · Front-end','p6.d':'Sitio de Pet Boutique, una tienda de mascotas, con sus servicios y diseño responsivo en HTML y CSS.','p7.c':'C · Consola','p7.d':'Sistema de biblioteca en C que corre en la terminal, con menú para registrar y gestionar libros.','p8.c':'Java · POO','p8.d':'Ejercicio de orientación a objetos en Java con herencia: empleados comisionados y con salario fijo + comisión.','proj.all':'Ver todos en GitHub ↗',
+'ct.pre':'¿Hablamos?','ct.t':'CONTACTO','ft':'hecho con Three.js'}
+};
+
+// tags: texto fixo ou chave de tradução (começando com "k.")
+const SERVICES = [
+  ['s1',['k.inc','Hardware','k.os','k.net','k.remote']],
+  ['s2',['Linux','k.virt','k.corp']],
+  ['s3',['APIs REST','k.proc','k.db','k.pop','k.doc']],
+  ['s4',['IoT','Java','Python','C++','k.web']],
+];
+const KNOWLEDGE = ['k.net','VLAN / VPN','Mikrotik','Firewall','Linux','Windows Server','Active Directory','k.virt','APIs REST','k.db','PostgreSQL','Java','Python','C++','JavaScript','HTML / CSS','.NET','Spring Boot','Git / GitHub','IoT','k.en'];
+// [chave, empresa (texto fixo ou chave), anos]
+const JOBS = [
+  ['j1','Grupo New Chase','08/2026 –<br>{now}'],
+  ['j2','Solutis Tecnologias','05/2025 –<br>08/2026'],
+  ['j3','Insolut Soluções Inteligentes','12/2023 –<br>05/2025'],
+];
+const EDU = [
+  ['e1','Unijorge','2022 –<br>12/2026'],
+  ['e2','Uniruy','2023'],
+  ['e3','DevMedia','2025'],
+];
+const GH = 'https://github.com/CaiqueBarreto/';
+// [nome, chave, tecnologias, ícone, repositório]
+const PROJECTS = [
+  ['WinMaintainer','p1',['Batch','Windows','Redes'],'term','WinMaintainer'],
+  ['Simulador PIC — LED & Botão','p2',['Java','Spring Boot','REST'],'api','led-botao-simulador-pic'],
+  ['TempControlDuo','p3',['Arduino','C','LM35','Tinkercad'],'chip','TempControlDuo'],
+  ['CalcEnergy','p4',['Python','CustomTkinter','SQLite'],'bolt','CalcEnergy'],
+  ['Imobiliária Santos','p5',['HTML','CSS'],'web','Site-Imobiliaria'],
+  ['Pet Boutique','p6',['HTML','CSS'],'web','Site-Pet-Shop'],
+  ['Re-Leitura Tech','p7',['C'],'book','Biblioteca-Re-Leitura-Tech'],
+  ['Empregados & Comissão','p8',['Java','POO'],'code','EmpregadosComissao'],
+];
+const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS = {
+  term: ico('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M11 15h6"/>'),
+  api:  ico('<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>'),
+  chip: ico('<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+  bolt: ico('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+  web:  ico('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'),
+  book: ico('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>'),
+  code: ico('<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>'),
+};
+
+/* ====== i18n + render ====== */
+const $ = (s) => document.querySelector(s);
+const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+let lang = store.get('lang') || 'pt';
+const t = (k) => I18N[lang][k] ?? k;
+const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => t(k));
+
+function render(){
+  document.documentElement.lang = {pt:'pt-BR',en:'en',es:'es'}[lang];
+  document.querySelectorAll('[data-i]').forEach(el => el.innerHTML = t(el.dataset.i));
+  document.querySelectorAll('.pill button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  const open = [...document.querySelectorAll('.svc')].map(s => s.classList.contains('open'));
+  $('#svcGrid').innerHTML = SERVICES.map(([k,tags],i) => `
+    <article class="svc reveal in ${(open.length ? open[i] : i===0) ? 'open':''}">
+      <button aria-expanded="${(open.length ? open[i] : i===0)}"><h3>${t(k+'.t')}</h3><span class="chev"></span></button>
+      <div class="svc-body"><div><h4>${t('label.desc')}</h4><p>${t(k+'.d')}</p>
+      <h4>${t('label.skills')}</h4><ul class="tags">${tags.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div></div>
+    </article>`).join('');
+  $('#know').innerHTML = KNOWLEDGE.map(x=>`<li>${t(x)}</li>`).join('');
+  const job = ([k,org,yrs]) => `<article class="job"><div><h3>${t(k+'.r')}</h3><p class="org">${t(org)}</p></div><span></span>
+    <p class="years">${fill(yrs)}</p><p class="desc">${t(k+'.d')}</p></article>`;
+  $('#jobs').innerHTML = JOBS.map(job).join('');
+  $('#edu').innerHTML = EDU.map(job).join('');
+  $('#track').innerHTML = PROJECTS.map(([n,k,tech,ic,repo],i) => `
+    <article class="pcard"><a class="thumb" href="${GH+repo}" target="_blank" rel="noopener" aria-label="${n} no GitHub">${ICONS[ic]}<span class="arrow">↗</span></a>
+      <p class="pnum">${String(i+1).padStart(2,'0')}</p><h3><a href="${GH+repo}" target="_blank" rel="noopener">${n}</a></h3><p class="pcat">${t(k+'.c')}</p><p class="d">${t(k+'.d')}</p>
+      <ul class="tags">${tech.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+  $('#aboutText').innerHTML = splitWords(t('about.text'));
+  onScroll();
+}
+function splitWords(html){
+  const d = document.createElement('div'); d.innerHTML = html;
+  const walk = (n) => [...n.childNodes].map(c => c.nodeType === 3
+    ? c.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span>${w}</span>`).join('')
+    : `<${c.tagName.toLowerCase()}>${walk(c)}</${c.tagName.toLowerCase()}>`).join('');
+  return walk(d);
+}
+document.querySelectorAll('.pill button').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); render(); });
+$('#svcGrid').addEventListener('click', e => {
+  const b = e.target.closest('.svc button'); if (!b) return;
+  const s = b.parentElement; s.classList.toggle('open'); b.setAttribute('aria-expanded', s.classList.contains('open'));
+});
+document.querySelectorAll('[data-email]').forEach(a => { a.textContent = EMAIL; a.href = 'mailto:' + EMAIL; });
+document.querySelectorAll('[data-linkedin]').forEach(a => a.href = LINKEDIN);
+document.querySelectorAll('[data-instagram]').forEach(a => a.href = INSTAGRAM);
+$('#yr').textContent = new Date().getFullYear();
+
+const root = document.documentElement;
+root.dataset.theme = store.get('theme') || 'dark';
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', root.dataset.theme); };
+
+const step = () => $('#track').firstElementChild.offsetWidth + 24;
+$('#prev').onclick = () => $('#track').scrollBy({left:-step(), behavior:'smooth'});
+$('#next').onclick = () => $('#track').scrollBy({left: step(), behavior:'smooth'});
+$('#track').addEventListener('keydown', e => { if (e.key==='ArrowRight') $('#next').click(); if (e.key==='ArrowLeft') $('#prev').click(); });
+
+function onScroll(){
+  const a = $('.about').getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight*0.7 - a.top) / (a.height*0.7)));
+  const words = document.querySelectorAll('#aboutText span');
+  words.forEach((w,i) => w.classList.toggle('on', i < p * words.length * 1.15));
+  const tl = $('#tl').getBoundingClientRect();
+  const q = Math.min(1, Math.max(0, (innerHeight*0.55 - tl.top) / tl.height));
+  $('#tl').style.setProperty('--p', (q*100) + '%');
+}
+addEventListener('scroll', onScroll, {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+render();
+
+/* ====== Avatar 3D (feito em código) ====== */
+const canvas = $('#avatar');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xeaf2ff, 0x0b1a3a, 1.1));
+const key = new THREE.DirectionalLight(0xfff1e6, 2.6); key.position.set(3,4,6);
+const rim = new THREE.DirectionalLight(0x6fb0ff, 2.2); rim.position.set(-4,3,-4);
+const rim2 = new THREE.DirectionalLight(0x4fe3c1, 1.2); rim2.position.set(4,2,-3);
+scene.add(key, rim, rim2);
+
+const mat = (c, r=.6, extra={}) => new THREE.MeshPhysicalMaterial({color:c, roughness:r, ...extra});
+const M = {
+  skin: mat(COLORS.skin,.55,{sheen:.4,sheenColor:0xffc4a0}),
+  hair: mat(COLORS.hair,.7,{sheen:.6,sheenColor:0x5a4a40,sheenRoughness:.6}),
+  fade: mat(new THREE.Color(COLORS.hair).lerp(new THREE.Color(COLORS.skin),.22),.9),
+  eye: mat(COLORS.eye,.1,{clearcoat:1}),
+  white: new THREE.MeshBasicMaterial({color:0xffffff}),
+  teeth: mat(0xf7f4ee,.3),
+  mouth: mat(0x3a1410,.6),
+  blazer: mat(COLORS.blazer,.7,{sheen:.5,sheenColor:0x8fb0ff}),
+  lapel: mat(new THREE.Color(COLORS.blazer).multiplyScalar(.8),.6,{sheen:.5,sheenColor:0x8fb0ff}),
+  shirt: mat(COLORS.shirt,.7),
+  hoodie: mat(COLORS.hoodie,.85,{sheen:.5,sheenColor:0x9fb8ff}),
+  frame: mat(COLORS.frame,.35,{clearcoat:.6}),
+  lens: new THREE.MeshPhysicalMaterial({color:0x9fc8ff, roughness:.05, transparent:true, opacity:.18, depthWrite:false}),
+  trim: mat(COLORS.trim,.85),
+  string: mat(COLORS.string,.5),
+};
+const H = {rx:.92, ry:1.05, rz:.84, n:2.4};
+function superHead(scale=1, theta=Math.PI, tilt=0){
+  let g = new THREE.SphereGeometry(1, 80, 56, 0, Math.PI*2, 0, theta);
+  g.deleteAttribute('uv'); g.deleteAttribute('normal'); g = mergeVertices(g);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyAxisAngle(new THREE.Vector3(1,0,0), tilt);
+    v.multiplyScalar(1/((Math.abs(v.x)**H.n + Math.abs(v.y)**H.n + Math.abs(v.z)**H.n)**(1/H.n)));
+    v.set(v.x*H.rx*scale, v.y*H.ry*scale, v.z*H.rz*scale);
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals(); return g;
+}
+const surfZ = (x,y) => H.rz * Math.max(0, 1 - Math.abs(x/H.rx)**H.n - Math.abs(y/H.ry)**H.n) ** (1/H.n);
+const add = (parent, geo, m, p=[0,0,0], s=[1,1,1], r=[0,0,0]) => { const o = new THREE.Mesh(geo,m); o.position.set(...p); o.scale.set(...s); o.rotation.set(...r); parent.add(o); return o; };
+
+function buildAvatar(){
+const avatar = new THREE.Group();
+add(avatar, new THREE.CylinderGeometry(.3,.34,.55,24), M.skin, [0,-1.05,0]);
+if (OUTFIT === 'blazer'){
+  add(avatar, new THREE.CapsuleGeometry(1,1.4,12,40), M.blazer, [0,-2.75,0], [1.45,1,.8]);
+  add(avatar, new THREE.CylinderGeometry(.36,.4,.3,28), M.shirt, [0,-1.27,0]);   // colarinho
+  const onTop = (m) => { const c = m.clone(); c.depthTest = false; return c; };
+  const shirtTop = onTop(M.shirt), lapelTop = onTop(M.lapel);
+  const v = new THREE.Shape(); v.moveTo(-.4,0); v.lineTo(.4,0); v.lineTo(0,-1.05); v.lineTo(-.4,0);
+  add(avatar, new THREE.ExtrudeGeometry(v,{depth:.04,bevelEnabled:false}), shirtTop, [0,-1.28,.55], [1,1,1], [-.27,0,0]).renderOrder = 2; // camisa em V
+  for (const sx of [-1,1]){
+    add(avatar, new THREE.BoxGeometry(.2,1.15,.06), lapelTop, [sx*.3,-1.8,.72], [1,1,1], [-.27,0,-sx*.36]).renderOrder = 3; // lapelas
+    add(avatar, new THREE.BoxGeometry(.24,.2,.05), shirtTop, [sx*.15,-1.36,.6], [1,1,1], [-.3,0,sx*.5]).renderOrder = 4; // pontas da gola
+  }
+} else {
+  add(avatar, new THREE.CapsuleGeometry(1,1.4,12,40), M.hoodie, [0,-2.75,0], [1.35,1,.8]);
+  add(avatar, new THREE.TorusGeometry(.52,.2,20,48), M.hoodie, [0,-1.28,-.02], [1.25,1,1.1], [Math.PI/2,0,0]);
+  add(avatar, new THREE.TorusGeometry(.44,.06,12,48), M.trim, [0,-1.2,.02], [1.2,1,1.05], [Math.PI/2,0,0]);
+  for (const sx of [-1,1]){
+    add(avatar, new THREE.CylinderGeometry(.035,.035,.9,10), M.string, [sx*.2,-1.75,.86], [1,1,1], [-.12,0,0]);
+    add(avatar, new THREE.SphereGeometry(.06,12,10), M.string, [sx*.2,-2.2,.92]);
+  }
+}
+
+// cabeça (gira em torno do pescoço)
+const neck = new THREE.Group(); neck.position.y = -1.0; avatar.add(neck);
+const head = new THREE.Group(); head.position.y = 1.05; neck.add(head);
+add(head, superHead(), M.skin);
+// cabelo: laterais curtas (degradê) + topo mais comprido penteado para frente, com franja
+{
+  let sd = 5; const r = () => (sd = (sd*16807) % 2147483647) / 2147483647;
+  add(head, superHead(1.018, Math.PI*.5, -.62), M.fade);          // laterais baixinhas
+  const g = superHead(1.05, Math.PI*.38, -.1);                    // topo
+  const p = g.attributes.position, n = g.attributes.normal, v = new THREE.Vector3(), nn = new THREE.Vector3();
+  for (let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i); nn.set(n.getX(i), n.getY(i), n.getZ(i));
+    const top = Math.max(0, v.y - .25);
+    // volume em cima + leves "fios" penteados de trás para frente
+    v.addScaledVector(nn, top*.16 + Math.sin(v.x*30 + v.z*3)*.007);
+    // franja: borda da frente desce um pouco na testa, com pontas irregulares
+    if (v.z > .35 && v.y < .7){
+      const edge = Math.min(1, (.7 - v.y)/.2);
+      v.y -= edge * (.03 + .045*(.5 + .5*Math.sin(v.x*26 + 1.3)));
+      v.z += edge * .02;
+    }
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  add(head, g, M.hair);
+}
+const eyes = [];
+for (const sx of [-1,1]){
+  const x = sx*.3, y = .08;
+  eyes.push(add(head, new THREE.SphereGeometry(.12,24,18), M.eye, [x,y,surfZ(x,y)-.02], [.95,1.05,.6]));
+  add(head, new THREE.SphereGeometry(.028,10,8), M.white, [x+.04,y+.05,surfZ(x,y)+.05]);
+  // sobrancelhas grossas, levemente arqueadas
+  add(head, new THREE.CapsuleGeometry(.05,.22,6,12), M.hair, [x+sx*.02,y+.26,surfZ(x,y+.26)+.01], [1,1,.7], [0,0,Math.PI/2 - sx*.12]);
+  // orelhas
+  add(head, new THREE.SphereGeometry(.2,18,14), M.skin, [sx*.9,0,-.05], [.45,1,.8]);
+}
+add(head, new THREE.SphereGeometry(.14,20,14), M.skin, [0,-.14,surfZ(0,-.14)+.04], [1.05,.9,1]);
+// bigode fino
+for (const sx of [-1,1]) add(head, new THREE.CapsuleGeometry(.014,.13,4,8), M.hair, [sx*.08,-.285,surfZ(sx*.08,-.285)+.005], [1,1,.6], [0,0,Math.PI/2 + sx*.15]);
+// sorriso aberto com dentes
+const smile = new THREE.Shape(); smile.moveTo(-.2,0); smile.quadraticCurveTo(0,.035,.2,0); smile.quadraticCurveTo(.17,-.17,0,-.18); smile.quadraticCurveTo(-.17,-.17,-.2,0);
+const teeth = new THREE.Shape(); teeth.moveTo(-.17,-.005); teeth.quadraticCurveTo(0,.025,.17,-.005); teeth.lineTo(.13,-.065); teeth.quadraticCurveTo(0,-.08,-.13,-.065); teeth.lineTo(-.17,-.005);
+const mz = surfZ(0,-.38);
+add(head, new THREE.ExtrudeGeometry(smile,{depth:.04,bevelEnabled:false}), M.mouth, [0,-.36,mz-.03], [1,1,1], [-.25,0,0]);
+add(head, new THREE.ExtrudeGeometry(teeth,{depth:.04,bevelEnabled:false}), M.teeth, [0,-.365,mz-.025], [1,1,1], [-.25,0,0]);
+
+// óculos de armação retangular
+if (GLASSES){
+  const rr = (w,h,r) => { const sh = new THREE.Shape(); const x=-w/2,y=-h/2;
+    sh.moveTo(x+r,y); sh.lineTo(x+w-r,y); sh.quadraticCurveTo(x+w,y,x+w,y+r); sh.lineTo(x+w,y+h-r); sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    sh.lineTo(x+r,y+h); sh.quadraticCurveTo(x,y+h,x,y+h-r); sh.lineTo(x,y+r); sh.quadraticCurveTo(x,y,x+r,y); return sh; };
+  const W=.38, Hh=.28, T=.042;
+  const rim = rr(W,Hh,.07); rim.holes.push(rr(W-2*T,Hh-2*T,.05));
+  const rimGeo = new THREE.ExtrudeGeometry(rim,{depth:.035,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:2});
+  const lensGeo = new THREE.ShapeGeometry(rr(W-2*T,Hh-2*T,.05));
+  const y = .07;
+  for (const sx of [-1,1]){
+    const x = sx*.31, z = surfZ(x,y) + .07;
+    add(head, rimGeo, M.frame, [x,y,z], [1,1,1], [0,sx*.12,0]);
+    add(head, lensGeo, M.lens, [x,y,z+.015], [1,1,1], [0,sx*.12,0]);
+    // haste até a orelha
+    const a = new THREE.Vector3(sx*(.31+W/2-.01), y+.06, z+.01), b = new THREE.Vector3(sx*.86, y+.02, -.12);
+    const arm = add(head, new THREE.BoxGeometry(.03,.035,a.distanceTo(b)), M.frame, a.clone().lerp(b,.5).toArray());
+    arm.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), b.clone().sub(a).normalize());
+  }
+  add(head, new THREE.BoxGeometry(.3,.04,.035), M.frame, [0,y+.05,surfZ(.15,y)+.09]); // ponte
+}
+
+return {root:avatar, neck, head, eyes};
+}
+
+/* ====== animação ====== */
+const hero = buildAvatar(); scene.add(hero.root);
+const target = {x:0, y:0};
+addEventListener('pointermove', e => { target.x = e.clientX/innerWidth*2-1; target.y = e.clientY/innerHeight*2-1; }, {passive:true});
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function blinker(a){
+  let at = 1 + Math.random()*2;
+  return (s) => {
+    if (still || s < at) return;
+    const k = Math.min(1,(s-at)/.18);
+    a.eyes.forEach(e => e.scale.y = 1.05*(k<.5 ? 1-k*1.8 : (k-.5)*1.8+.1));
+    if (k>=1){ at = s + 2 + Math.random()*3; a.eyes.forEach(e=>e.scale.y=1.05); }
+  };
+}
+function makeRenderer(cv){
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  return r;
+}
+function watch(cv){ const o = {v:true}; new IntersectionObserver(([e]) => o.v = e.isIntersecting).observe(cv); return o; }
+
+// --- hero ---
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  const narrow = w < 760;
+  camera.position.set(0, narrow ? -1.2 : -.7, narrow ? 13.5 : 9.2);
+  camera.lookAt(0, camera.position.y + (narrow ? .75 : .05), 0);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas); resize();
+const heroVis = watch(canvas), heroBlink = blinker(hero);
+renderer.setAnimationLoop((ms) => {
+  if (!heroVis.v) return;
+  const s = ms/1000, {root, neck, head} = hero;
+  neck.rotation.y += (target.x*.55 - neck.rotation.y) * .08;
+  neck.rotation.x += (target.y*.3 - neck.rotation.x) * .08;
+  head.rotation.z = -neck.rotation.y * .08;
+  root.rotation.y = neck.rotation.y * .15;
+  if (!still) root.position.y = Math.sin(s*1.6)*.03;
+  heroBlink(s);
+  renderer.render(scene, camera);
+});
+
+// --- mesa: boneco trabalhando no notebook ---
+{
+  const cv = $('#desk'), r2 = makeRenderer(cv);
+  const sc = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(28, 1, .1, 100);
+  sc.add(new THREE.HemisphereLight(0xeaf2ff, 0x0b1a3a, 1.1));
+  const k2 = new THREE.DirectionalLight(0xfff1e6, 2.4); k2.position.set(3,5,6);
+  const r3 = new THREE.DirectionalLight(0x6fb0ff, 2); r3.position.set(-4,3,-4);
+  const glow = new THREE.PointLight(0x9fdcff, 1.4, 3, 2); glow.position.set(0,-1.75,1.25);
+  sc.add(k2, r3, glow);
+
+  const me = buildAvatar(); sc.add(me.root);
+  const desk = new THREE.Group(); sc.add(desk);
+  const wood = mat(0x6b4f3a,.6), dark = mat(0x1b2030,.45), metal = mat(0xb9c2d3,.3,{metalness:.6});
+  add(desk, new THREE.BoxGeometry(5.6,.14,2.3), wood, [0,-2.62,1.45]);
+  add(desk, new THREE.BoxGeometry(5.4,1.6,.08), mat(0x56402f,.7), [0,-3.45,2.5]);
+  // notebook
+  add(desk, new THREE.BoxGeometry(1.8,.07,1.15), metal, [0,-2.52,1.3]);
+  const lid = new THREE.Group(); lid.position.set(0,-2.49,1.86); lid.rotation.x = .22; desk.add(lid);
+  add(lid, new THREE.BoxGeometry(1.8,1.2,.05), metal, [0,.6,0]);
+  const screenTex = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 170; const g = c.getContext('2d');
+    g.fillStyle = '#071226'; g.fillRect(0,0,256,170);
+    const cols = ['#4fe3c1','#6fa8ff','#e6edff','#ffd166'];
+    for (let i=0;i<12;i++){ g.fillStyle = cols[i%4]; g.fillRect(14 + (i%3)*14, 12+i*12.5, 40 + ((i*53)%140), 6); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  add(lid, new THREE.PlaneGeometry(1.66,1.06), new THREE.MeshBasicMaterial({map:screenTex}), [0,.6,-.03], [1,1,1], [0,Math.PI,0]);
+  // adesivos na tampa (lado que aparece para a câmera)
+  const sticker = (geo, c, p, rz=0) => add(lid, geo, mat(c,.5), [p[0], .6+p[1], .03], [1,1,1], [Math.PI/2,0,rz]);
+  sticker(new THREE.CylinderGeometry(.2,.2,.01,32), 0x4fe3c1, [-.45,.2]);
+  sticker(new THREE.CylinderGeometry(.11,.11,.012,32), 0x0b1a3a, [-.45,.2]);
+  sticker(new THREE.BoxGeometry(.42,.01,.26), 0x6fa8ff, [.35,.25], .12);
+  sticker(new THREE.CylinderGeometry(.15,.15,.01,6), 0xffd166, [.1,-.25]);
+  sticker(new THREE.BoxGeometry(.3,.01,.14), 0xff7a90, [-.38,-.28], -.15);
+  // caneca
+  const mug = mat(0xeef3ff,.4);
+  add(desk, new THREE.CylinderGeometry(.18,.16,.38,24), mug, [1.75,-2.36,1.25]);
+  add(desk, new THREE.TorusGeometry(.11,.03,8,20), mug, [1.94,-2.34,1.25]);
+  add(desk, new THREE.CylinderGeometry(.15,.15,.01,24), mat(0x3b2416,.4), [1.75,-2.18,1.25]);
+  // roteador com LEDs
+  add(desk, new THREE.BoxGeometry(1,.22,.6), dark, [-1.9,-2.44,1.45]);
+  for (const x of [-.35,.35]) add(desk, new THREE.CylinderGeometry(.035,.035,.8,10), dark, [-1.9+x,-2.0,1.2], [1,1,1], [0,0,-x*.5]);
+  const leds = [0,1,2,3].map(i => add(desk, new THREE.SphereGeometry(.035,10,8),
+    new THREE.MeshBasicMaterial({color: i===3 ? 0x6fa8ff : 0x4fe3c1}), [-2.25+i*.2,-2.43,1.76]));
+  // braços digitando
+  const hoodieMat = OUTFIT === 'blazer' ? M.blazer : M.hoodie;
+  const cyl = new THREE.CylinderGeometry(.19,.17,1,18), joint = new THREE.SphereGeometry(.19,16,12);
+  const arms = [-1,1].map(sx => ({
+    sx, sh: new THREE.Vector3(sx*1.12,-1.95,.05), el: new THREE.Vector3(sx*1.3,-2.75,.7),
+    up: add(desk, cyl, hoodieMat), fo: add(desk, cyl, hoodieMat),
+    j1: add(desk, joint, hoodieMat), j2: add(desk, joint, hoodieMat),
+    hand: add(desk, new THREE.SphereGeometry(.15,16,12), M.skin, [0,0,0], [1,.7,1.2]),
+  }));
+  const Y = new THREE.Vector3(0,1,0), tmp = new THREE.Vector3();
+  const limb = (m, a, b) => { m.position.copy(a).lerp(b,.5); m.scale.set(1, a.distanceTo(b), 1); m.quaternion.setFromUnitVectors(Y, tmp.copy(b).sub(a).normalize()); };
+
+  function resize2(){
+    const w = cv.clientWidth, h = cv.clientHeight;
+    r2.setSize(w, h, false); cam.aspect = w/h;
+    const far = w < 760 ? 14 : 10.8;
+    cam.position.set(0, .6, far); cam.lookAt(0,-1.55,.6);
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize2).observe(cv); resize2();
+  const vis = watch(cv), blink = blinker(me);
+  let glanceUntil = 0, nextGlance = 4;
+  r2.setAnimationLoop((ms) => {
+    if (!vis.v) return;
+    const s = ms/1000;
+    if (!still && s > nextGlance){ glanceUntil = s + 1.6; nextGlance = s + 5 + Math.random()*4; }
+    const glancing = s < glanceUntil;
+    const ty = glancing ? target.x*.5 : Math.sin(s*.7)*.08;
+    const tx = glancing ? target.y*.2 : .38;
+    me.neck.rotation.y += (ty - me.neck.rotation.y) * .06;
+    me.neck.rotation.x += (tx - me.neck.rotation.x) * .06;
+    for (const a of arms){
+      const typing = still ? 0 : Math.max(0, Math.sin(s*14 + a.sx*1.7)) * .05 * (glancing ? .2 : 1);
+      const wrist = new THREE.Vector3(a.sx*.45, -2.4 + typing, 1.35 + a.sx*.03*Math.sin(s*2));
+      limb(a.up, a.sh, a.el); limb(a.fo, a.el, wrist);
+      a.j1.position.copy(a.sh); a.j2.position.copy(a.el); a.hand.position.copy(wrist).add(new THREE.Vector3(0,.02,.12));
+    }
+    leds.forEach((l,i) => l.visible = still || Math.sin(s*(5+i*2.3) + i) > -.4);
+    glow.intensity = 1.3 + Math.sin(s*3)*.15;
+    blink(s);
+    r2.render(sc, cam);
+  });
+}
+}
+</script>
+</body>
+</html>
